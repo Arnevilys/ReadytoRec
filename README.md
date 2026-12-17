@@ -12,3 +12,7 @@ Site vitrine de readytorec.com (GitHub Pages) : présentation de la marque, page
 ## Design system
 
 Le site suit le design system Ready to Rec (artefact Claude « Ready to Rec ») : couleurs porcelaine et jade dans `assets/style.css`, police Inter hébergée sur le site (`assets/fonts/`, licence OFL), logo `assets/ready-to-rec-logo.svg`, monogramme R2R en favicon (`assets/r2r-monogramme.svg`) et logo animé sur l'accueil (`assets/ready-to-rec-pelage.gif`, remplacé par le logo fixe si l'animation est désactivée sur l'appareil). Les icônes des applications restent celles de chaque application. `nextop/app/` n'utilise pas cette feuille de style.
+
+## Langues
+
+Le site existe en français (racine), en anglais (`en/`) et en espagnol (`es/`). Seules les pages des applications proposées dans une langue sont traduites : Nextop (FR, EN, ES) a sa page et sa politique de confidentialité dans les trois langues, Tirêves (FR seulement) n'a que ses pages françaises. Chaque carte et chaque page d'app indique ses langues. Les pages EN/ES ont été générées avec un script ; pour une modification, éditer directement les fichiers HTML des trois langues.
