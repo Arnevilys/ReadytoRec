@@ -1,23 +1,106 @@
-:root{--ink:#1d1d24;--muted:#5d5d6b;--line:#e6e6ee;--accent:#5b3df5;--bg:#fafafc}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
-header,main,footer{max-width:760px;margin:0 auto;padding:0 20px}
-header{display:flex;justify-content:space-between;align-items:center;padding-top:24px;padding-bottom:24px}
-header a.brand{font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none;letter-spacing:.02em}
-nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.95rem}
-nav a:hover{color:var(--accent)}
-h1{font-size:2rem;line-height:1.2;margin:.6em 0 .3em}
-h2{font-size:1.25rem;margin-top:2em}
-p.lead{font-size:1.15rem;color:var(--muted)}
-a{color:var(--accent)}
-.card{display:flex;gap:20px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:24px 0;text-decoration:none;color:inherit}
-.card:hover{border-color:var(--accent)}
+/* Ready to Rec : design system (voir l'artefact « Ready to Rec »).
+   Base froide porcelaine et jade, un seul accent chaud (or), Inter partout,
+   aucun arrondi, aucune ombre, coin supérieur droit coupé. */
+
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url("/assets/fonts/inter-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url("/assets/fonts/inter-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url("/assets/fonts/inter-latin-600-normal.woff2") format("woff2")}
+
+:root{
+  /* Couleurs (thème clair) */
+  --surface:#F7F4EC;
+  --surface-raised:#FBF9F3;
+  --deep:#123A30;
+  --ink:#123A30;
+  --ink-muted:#5C6B66;
+  --jade:#2E8068;
+  --jade-deep:#1B5242;
+  --on-jade:#F7F4EC;
+  --gold:#C9A35A;
+  --gold-deep:#9A7A3E;
+  --sage:#4A9B7F;
+  --celadon:#A8C8B2;
+  /* Espacements */
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;
+  /* Coins coupés */
+  --bevel-sm:6px;--bevel-md:12px;--bevel-lg:24px;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+
+*{box-sizing:border-box;border-radius:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:24px;font-weight:400;color:var(--ink);background:var(--surface)}
+header,main,footer{max-width:800px;margin:0 auto;padding:0 var(--space-8)}
+@media (max-width:560px){header,main,footer{padding:0 var(--space-6)}}
+
+/* En-tête : logo de la marque */
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-4);padding-top:var(--space-6);padding-bottom:var(--space-6)}
+header a.brand{display:block;line-height:0;margin-left:-14px}
+header a.brand img{height:44px;width:auto;display:block}
+nav{display:flex;flex-wrap:wrap;gap:var(--space-6)}
+nav a{color:var(--ink-muted);text-decoration:none;font-size:15px;font-weight:500}
+nav a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--jade);text-decoration-thickness:2px;text-underline-offset:6px}
+
+/* Typographie */
+h1{font-size:40px;line-height:46px;font-weight:500;letter-spacing:-.01em;margin:var(--space-6) 0 var(--space-3)}
+h1.display{font-size:56px;line-height:60px;letter-spacing:-.02em}
+h2{font-size:28px;line-height:34px;font-weight:500;letter-spacing:-.01em;margin:var(--space-8) 0 var(--space-3);padding-top:var(--space-4)}
+h3{font-size:18px;line-height:24px;font-weight:600;margin:0 0 var(--space-1)}
+@media (max-width:560px){h1{font-size:32px;line-height:38px}h1.display{font-size:40px;line-height:44px}h2{font-size:24px;line-height:30px}}
+p{margin:0 0 var(--space-4)}
+p.lead{font-size:19px;line-height:28px;color:var(--ink-muted)}
+.caption,small{font-size:13px;line-height:18px;color:var(--ink-muted)}
+strong{font-weight:600}
+
+/* Liens : jade foncé pour rester lisible sur porcelaine */
+a{color:var(--jade-deep);text-decoration:underline;text-decoration-color:var(--jade);text-underline-offset:3px}
+a:hover{color:var(--ink);text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--jade);outline-offset:3px}
+
+/* Accueil : logo animé et accroche */
+.hero{margin:var(--space-4) 0 var(--space-8)}
+.hero picture{display:block;margin:0 0 var(--space-6)}
+.hero picture img{display:block;width:100%;max-width:480px;height:auto}
+.hero .tagline{font-size:22px;line-height:30px;color:var(--ink-muted);margin:0 0 var(--space-6)}
+.hero h1.display{margin-top:0}
+
+/* Cartes : aplat relevé, coin supérieur droit coupé, pas d'ombre */
+.card{position:relative;display:flex;gap:var(--space-6);align-items:center;background:var(--surface-raised);border:1px solid var(--celadon);padding:var(--space-6);margin:var(--space-6) 0;text-decoration:none;color:inherit;
+  clip-path:polygon(0 0,calc(100% - var(--bevel-lg)) 0,100% var(--bevel-lg),100% 100%,0 100%)}
+.card::after{content:"";position:absolute;top:0;right:0;width:var(--bevel-lg);height:var(--bevel-lg);
+  background:linear-gradient(to bottom left,transparent calc(50% - 1px),var(--celadon) calc(50% - 1px),var(--celadon) calc(50% + 1px),transparent calc(50% + 1px))}
+.card:hover{border-color:var(--jade);background:#fff}
+.card:hover::after{background:linear-gradient(to bottom left,transparent calc(50% - 1px),var(--jade) calc(50% - 1px),var(--jade) calc(50% + 1px),transparent calc(50% + 1px))}
+.card h3{color:var(--ink)}
+.card p{margin:0;color:var(--ink-muted)}
+/* Icônes des applications : affichées telles quelles (identité propre à chaque app) */
 .card img{width:72px;height:72px;border-radius:16px;flex:none}
-.card h3{margin:0 0 4px}
-.card p{margin:0;color:var(--muted)}
-.hero-app{display:flex;gap:20px;align-items:center;margin-top:12px}
-.hero-app img{width:96px;height:96px;border-radius:22px}
-ul{padding-left:1.2em}
-.note{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:var(--muted);font-size:.95rem}
-footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;padding-bottom:40px;color:var(--muted);font-size:.9rem}
-footer a{color:var(--muted);margin-right:16px}
+.hero-app{display:flex;gap:var(--space-6);align-items:center;margin-top:var(--space-3)}
+.hero-app img{width:96px;height:96px;border-radius:22px;flex:none}
+.hero-app h1{margin:0 0 var(--space-1)}
+.hero-app p.lead{margin:0}
+
+/* Listes */
+ul{padding-left:0;list-style:none;margin:0 0 var(--space-4)}
+ul li{position:relative;padding-left:var(--space-6);margin-bottom:var(--space-2)}
+ul li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;background:var(--jade);
+  clip-path:polygon(0 0,calc(100% - 3px) 0,100% 3px,100% 100%,0 100%)}
+
+/* Encadré d'information */
+.note{background:var(--surface-raised);border-left:3px solid var(--sage);padding:var(--space-3) var(--space-4);color:var(--ink-muted);font-size:15px;line-height:22px;margin:var(--space-6) 0}
+
+/* Pied de page */
+footer{margin-top:56px;padding-bottom:40px;color:var(--ink-muted);font-size:13px;line-height:18px}
+footer .liens{border-top:1px solid var(--celadon);padding-top:var(--space-6);display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4);margin-bottom:var(--space-4)}
+footer a{color:var(--ink-muted);text-decoration:none}
+footer a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--jade)}
+footer .signature{display:flex;align-items:center;gap:var(--space-3)}
+footer .signature img{width:28px;height:28px;display:block}
+
+/* Accueil : le logo animé du bandeau remplace celui de l'en-tête */
+body.accueil header{justify-content:flex-end}
+.hero picture{margin-left:-20px}
+.hero-app{margin-bottom:var(--space-6)}
+@media (max-width:560px){.hero-app{gap:var(--space-4)}.hero-app img{width:72px;height:72px;border-radius:16px}.hero-app h1{font-size:28px;line-height:34px}.hero-app p.lead{font-size:16px;line-height:22px}}
+@media (max-width:560px){.card{gap:var(--space-4);padding:var(--space-4);align-items:flex-start}.card img{width:56px;height:56px;border-radius:12px}.hero picture{margin-left:-14px}}
