@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nextop: Find your city – Ready to Rec</title>
-<meta name="description" content="Nextop finds the cities that match the life you dream of: climate, sea, budget, safety.">
+<title>NexTop: find your city by climate, sea and budget</title>
+<meta name="description" content="Where would you feel at your best? Compare about 3,000 cities by climate, sea, budget and safety. No account, no ads.">
 <link rel="alternate" hreflang="fr" href="https://readytorec.com/nextop/">
 <link rel="alternate" hreflang="en" href="https://readytorec.com/en/nextop/">
 <link rel="alternate" hreflang="es" href="https://readytorec.com/es/nextop/">
@@ -13,22 +13,41 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=4">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 </head>
 <body>
 <header><a class="brand" href="/en/" aria-label="Ready to Rec, home"><img src="/assets/ready-to-rec-logo.svg" alt="Ready to Rec" width="477" height="85"></a><nav><div class="langues" role="group" aria-label="Site language"><a href="/nextop/" lang="fr" hreflang="fr" title="Français">FR</a><span aria-current="page" title="English">EN</span><a href="/es/nextop/" lang="es" hreflang="es" title="Español">ES</a></div><a href="/en/#apps">Apps</a></nav></header>
 <main>
-<div class="hero-app"><img src="/assets/nextop-icone.png" alt="Nextop icon"><div><h1>Nextop: Find your city</h1><p class="lead" style="margin:0">Climate, sea, budget, safety</p><p class="langues-app">Languages: English, French, Spanish</p></div></div>
-<p>Where would you feel at your best? Tell Nextop what matters to you: it screens about 3,000 cities worldwide to find yours.</p>
+<section class="ouverture ouverture-app">
+<div>
+<div class="tete"><img src="/assets/nextop-icone.png" alt="" width="64" height="64"><div><p class="nom">NexTop</p><span class="statut">Coming soon to Google Play</span></div></div>
+<h1>Find the city where you would feel at home</h1>
+<p class="lead">Tell NexTop what matters to you: climate, sea, budget, safety. It screens about 3,000 cities worldwide and shows you yours.</p>
+<a class="btn" href="#images">See the app in pictures</a>
+<p class="langues-app">Paid app<br>Languages: English, French, Spanish</p>
+</div>
+<div class="styles" role="radiogroup" aria-labelledby="styles-titre">
+<input type="radio" name="style" id="style-simple"><input type="radio" name="style" id="style-retro"><input type="radio" name="style" id="style-board" checked><input type="radio" name="style" id="style-pop">
+<div class="phone"><img class="vue-simple" src="/assets/captures/nextop-en-simple.webp" alt="NexTop results, “Simple” style" width="560" height="1064"><img class="vue-retro" src="/assets/captures/nextop-en-retro.webp" alt="NexTop results, “Travel journal” style" width="560" height="1064"><img class="vue-board" src="/assets/captures/nextop-en-board.webp" alt="NexTop results, “Departure board” style" width="560" height="1064"><img class="vue-pop" src="/assets/captures/nextop-en-pop.webp" alt="NexTop results, “Sunny pop” style" width="560" height="1064"></div>
+<div class="choix"><p id="styles-titre">Choose your style</p><label for="style-simple">Simple</label><label for="style-retro">Travel journal</label><label for="style-board">Departure board</label><label for="style-pop">Sunny pop</label></div>
+</div>
+</section>
+<h2 id="images">NexTop in pictures</h2>
+<div class="galerie" tabindex="0" role="region" aria-labelledby="images">
+<figure><img src="/assets/captures/nextop-en-carte.webp" alt="" width="560" height="1064" loading="lazy"><figcaption>The map: each dot is a city</figcaption></figure>
+<figure><img src="/assets/captures/nextop-en-simple.webp" alt="" width="560" height="1064" loading="lazy"><figcaption>Cities with a climate like Orlando, scored in %</figcaption></figure>
+<figure><img src="/assets/captures/nextop-en-fiche.webp" alt="" width="560" height="1064" loading="lazy"><figcaption>A city page: climate, cost, time difference</figcaption></figure>
+<figure><img src="/assets/captures/nextop-en-retro.webp" alt="" width="560" height="1064" loading="lazy"><figcaption>The same cities, travel journal style</figcaption></figure>
+</div>
 <h2>Search by what really matters</h2>
-<ul>
-<li>Climate twin: cities with the same weather as a city you love</li>
-<li>By the sea, a lake or a large river</li>
-<li>Languages spoken, cost of living, quality of life</li>
-<li>Safety, life expectancy, air quality</li>
-<li>Natural hazards to avoid: earthquakes, tsunamis, hurricanes, tornadoes</li>
-<li>Nearest airport, time difference, visas for your passport (for guidance only)</li>
-</ul>
+<div class="grille">
+<div><h3>Climate twin</h3><p>Cities with the same weather as a city you love.</p></div>
+<div><h3>By the water</h3><p>Sea, lake or large river.</p></div>
+<div><h3>Your budget</h3><p>Cost of living and quality of life.</p></div>
+<div><h3>Your safety</h3><p>Safety, life expectancy, air quality.</p></div>
+<div><h3>Natural hazards</h3><p>Earthquakes, tsunamis, hurricanes and tornadoes to avoid.</p></div>
+<div><h3>Your passport</h3><p>Visas (for guidance only), languages spoken, airport, time difference.</p></div>
+</div>
 <h2>Explore and compare</h2>
 <ul>
 <li>World map or interactive globe, with the climate month by month</li>
@@ -36,13 +55,13 @@
 <li>Compare up to 3 cities side by side</li>
 <li>Traveller quiz and a “Surprise me” button</li>
 </ul>
-<p class="note">Based on public data sources, including NASA POWER, the World Bank, USGS and NOAA. Nextop is an independent app, not affiliated with these organisations. Visa information is for guidance only: always check with official sources.</p>
+<p class="note">Based on public data sources, including NASA POWER, the World Bank, USGS and NOAA. NexTop is an independent app, not affiliated with these organisations. Visa information is for guidance only: always check with official sources.</p>
 <h2>Links</h2>
 <ul>
 <li><a href="/en/nextop/privacy/">Privacy policy</a></li>
 <li>Support: <a href="mailto:arnevilys.nextales@gmail.com">arnevilys.nextales@gmail.com</a></li>
 </ul>
 </main>
-<footer><div class="liens"><a href="/en/">Home</a><a href="/en/nextop/">Nextop</a><a href="/en/nextop/privacy/">Nextop privacy</a><a href="/tireves/" hreflang="fr">Tirêves (in French)</a><a href="/en/legal-notice/">Legal notice</a></div><div class="signature"><img src="/assets/r2r-monogramme.svg" alt="" width="28" height="28"><span>© 2026 Ready to Rec</span></div></footer>
+<footer><div class="liens"><a href="/en/">Home</a><a href="/en/nextop/">NexTop</a><a href="/en/nextop/privacy/">NexTop privacy</a><a href="/tireves/" hreflang="fr">Tirêves (in French)</a><a href="/en/legal-notice/">Legal notice</a></div><div class="signature"><img src="/assets/r2r-monogramme.svg" alt="" width="28" height="28"><span>© 2026 Ready to Rec</span></div></footer>
 </body>
 </html>

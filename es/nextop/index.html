@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nextop: Encuentra tu ciudad – Ready to Rec</title>
-<meta name="description" content="Nextop encuentra las ciudades que encajan con la vida que sueñas: clima, mar, presupuesto, seguridad.">
+<title>NexTop: encuentra tu ciudad por clima, mar y coste</title>
+<meta name="description" content="¿Dónde te sentirías mejor? Compara unas 3000 ciudades por clima, mar, presupuesto y seguridad. Sin cuenta, sin publicidad.">
 <link rel="alternate" hreflang="fr" href="https://readytorec.com/nextop/">
 <link rel="alternate" hreflang="en" href="https://readytorec.com/en/nextop/">
 <link rel="alternate" hreflang="es" href="https://readytorec.com/es/nextop/">
@@ -13,22 +13,41 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=4">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 </head>
 <body>
 <header><a class="brand" href="/es/" aria-label="Ready to Rec, inicio"><img src="/assets/ready-to-rec-logo.svg" alt="Ready to Rec" width="477" height="85"></a><nav><div class="langues" role="group" aria-label="Idioma del sitio"><a href="/nextop/" lang="fr" hreflang="fr" title="Français">FR</a><a href="/en/nextop/" lang="en" hreflang="en" title="English">EN</a><span aria-current="page" title="Español">ES</span></div><a href="/es/#apps">Aplicaciones</a></nav></header>
 <main>
-<div class="hero-app"><img src="/assets/nextop-icone.png" alt="Icono de Nextop"><div><h1>Nextop: Encuentra tu ciudad</h1><p class="lead" style="margin:0">Clima, mar, presupuesto, seguridad</p><p class="langues-app">Idiomas: español, francés, inglés</p></div></div>
-<p>¿Dónde te sentirías mejor? Dile a Nextop lo que te importa: analiza unas 3000 ciudades del mundo para encontrar las tuyas.</p>
+<section class="ouverture ouverture-app">
+<div>
+<div class="tete"><img src="/assets/nextop-icone.png" alt="" width="64" height="64"><div><p class="nom">NexTop</p><span class="statut">Próximamente en Google Play</span></div></div>
+<h1>Encuentra la ciudad donde te sentirías bien</h1>
+<p class="lead">Di lo que te importa: clima, mar, presupuesto, seguridad. NexTop analiza unas 3000 ciudades del mundo y te muestra las tuyas.</p>
+<a class="btn" href="#images">Ver la app en imágenes</a>
+<p class="langues-app">Aplicación de pago<br>Idiomas: español, francés, inglés</p>
+</div>
+<div class="styles" role="radiogroup" aria-labelledby="styles-titre">
+<input type="radio" name="style" id="style-simple"><input type="radio" name="style" id="style-retro"><input type="radio" name="style" id="style-board" checked><input type="radio" name="style" id="style-pop">
+<div class="phone"><img class="vue-simple" src="/assets/captures/nextop-es-simple.webp" alt="Resultados de NexTop, estilo «Sencillo»" width="560" height="1064"><img class="vue-retro" src="/assets/captures/nextop-es-retro.webp" alt="Resultados de NexTop, estilo «Cuaderno de viaje»" width="560" height="1064"><img class="vue-board" src="/assets/captures/nextop-es-board.webp" alt="Resultados de NexTop, estilo «Panel de salidas»" width="560" height="1064"><img class="vue-pop" src="/assets/captures/nextop-es-pop.webp" alt="Resultados de NexTop, estilo «Pop soleado»" width="560" height="1064"></div>
+<div class="choix"><p id="styles-titre">Elige tu estilo</p><label for="style-simple">Sencillo</label><label for="style-retro">Cuaderno de viaje</label><label for="style-board">Panel de salidas</label><label for="style-pop">Pop soleado</label></div>
+</div>
+</section>
+<h2 id="images">NexTop en imágenes</h2>
+<div class="galerie" tabindex="0" role="region" aria-labelledby="images">
+<figure><img src="/assets/captures/nextop-es-carte.webp" alt="" width="560" height="1064" loading="lazy"><figcaption>El mapa: cada punto es una ciudad</figcaption></figure>
+<figure><img src="/assets/captures/nextop-es-simple.webp" alt="" width="560" height="1064" loading="lazy"><figcaption>Ciudades con un clima como el de Orlando, puntuadas en %</figcaption></figure>
+<figure><img src="/assets/captures/nextop-es-fiche.webp" alt="" width="560" height="1064" loading="lazy"><figcaption>La ficha de una ciudad: clima, coste, diferencia horaria</figcaption></figure>
+<figure><img src="/assets/captures/nextop-es-retro.webp" alt="" width="560" height="1064" loading="lazy"><figcaption>Las mismas ciudades, estilo cuaderno de viaje</figcaption></figure>
+</div>
 <h2>Busca según lo que de verdad importa</h2>
-<ul>
-<li>Clima gemelo: las ciudades con el mismo tiempo que una ciudad que te encanta</li>
-<li>Junto al mar, a un lago o a un gran río</li>
-<li>Idiomas hablados, coste de la vida, calidad de vida</li>
-<li>Seguridad, esperanza de vida, calidad del aire</li>
-<li>Riesgos naturales que evitar: terremotos, tsunamis, huracanes, tornados</li>
-<li>Aeropuerto más cercano, diferencia horaria, visados según tu pasaporte (a título orientativo)</li>
-</ul>
+<div class="grille">
+<div><h3>Clima gemelo</h3><p>Las ciudades con el mismo tiempo que una ciudad que te encanta.</p></div>
+<div><h3>Junto al agua</h3><p>Mar, lago o gran río.</p></div>
+<div><h3>Tu presupuesto</h3><p>Coste de la vida y calidad de vida.</p></div>
+<div><h3>Tu seguridad</h3><p>Seguridad, esperanza de vida, calidad del aire.</p></div>
+<div><h3>Riesgos naturales</h3><p>Terremotos, tsunamis, huracanes y tornados que evitar.</p></div>
+<div><h3>Tu pasaporte</h3><p>Visados (a título orientativo), idiomas hablados, aeropuerto, diferencia horaria.</p></div>
+</div>
 <h2>Explora y compara</h2>
 <ul>
 <li>Mapa del mundo o globo interactivo, con el clima mes a mes</li>
@@ -36,13 +55,13 @@
 <li>Comparación de hasta 3 ciudades lado a lado</li>
 <li>Quiz del viajero y botón «Sorpréndeme»</li>
 </ul>
-<p class="note">Basado en fuentes de datos públicas, entre ellas NASA POWER, el Banco Mundial, el USGS y la NOAA. Nextop es una aplicación independiente, sin vínculo con estos organismos. La información sobre visados es orientativa: compruébala siempre en las fuentes oficiales.</p>
+<p class="note">Basado en fuentes de datos públicas, entre ellas NASA POWER, el Banco Mundial, el USGS y la NOAA. NexTop es una aplicación independiente, sin vínculo con estos organismos. La información sobre visados es orientativa: compruébala siempre en las fuentes oficiales.</p>
 <h2>Enlaces</h2>
 <ul>
 <li><a href="/es/nextop/privacidad/">Política de privacidad</a></li>
 <li>Soporte: <a href="mailto:arnevilys.nextales@gmail.com">arnevilys.nextales@gmail.com</a></li>
 </ul>
 </main>
-<footer><div class="liens"><a href="/es/">Inicio</a><a href="/es/nextop/">Nextop</a><a href="/es/nextop/privacidad/">Privacidad de Nextop</a><a href="/tireves/" hreflang="fr">Tirêves (en francés)</a><a href="/es/aviso-legal/">Aviso legal</a></div><div class="signature"><img src="/assets/r2r-monogramme.svg" alt="" width="28" height="28"><span>© 2026 Ready to Rec</span></div></footer>
+<footer><div class="liens"><a href="/es/">Inicio</a><a href="/es/nextop/">NexTop</a><a href="/es/nextop/privacidad/">Privacidad de NexTop</a><a href="/tireves/" hreflang="fr">Tirêves (en francés)</a><a href="/es/aviso-legal/">Aviso legal</a></div><div class="signature"><img src="/assets/r2r-monogramme.svg" alt="" width="28" height="28"><span>© 2026 Ready to Rec</span></div></footer>
 </body>
 </html>
