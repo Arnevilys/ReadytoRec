@@ -94,6 +94,11 @@ header select,.seg button,.hbtn{background:var(--hd2);border:1px solid var(--hdL
 .live{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #addbox{display:none;gap:8px;padding-bottom:14px}
 #addbox.on{display:flex}
+#adds{list-style:none;margin:0;padding:0 0 14px;display:grid;gap:6px}
+#adds[hidden]{display:none}
+#adds button{width:100%;min-height:48px;text-align:left;border-radius:10px;border:1px solid var(--hdLine);background:var(--hd2);color:var(--hdInk);padding:8px 12px;font-size:16px}
+#adds button:disabled{opacity:.6}
+#adds small{display:block;color:var(--hdMut);font-size:13px}
 #addbox input{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--hdLine);background:var(--hd2);color:var(--hdInk);padding:8px 10px;font-size:16px}
 .presets{background:var(--hd2);color:var(--hdInk)}
 [data-skin=retro] .presets{background:#1f2f4a;color:#fbf4e2}
@@ -242,6 +247,7 @@ main.wrap{padding-block:24px 140px}
 .now{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 18px;padding:14px;border-radius:12px;border:2px solid var(--acc)}
 .now b{display:block;font-family:var(--ft);font-size:22px}
 .now span{font-size:13px;color:var(--mut)}
+.now span a{color:inherit}
 .sacts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 #chart{width:100%;height:240px;display:block}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin:6px 0 18px}
@@ -385,7 +391,8 @@ header.hd{box-shadow:inset 0 -14px 24px -18px rgb(0 0 0/.5)}
     <button class="btn big homeonly" id="surprise">Surprends-moi</button>
    </div>
   </div>
-  <form id="addbox"><input id="addq" type="text" placeholder="Nom de la ville, ex. Biarritz" aria-label="Ville à ajouter"><button class="btn sm" type="submit">Ajouter</button></form>
+  <form id="addbox"><input id="addq" type="text" placeholder="Nom de la ville, ex. Biarritz" aria-label="Ville à ajouter" autocomplete="off" autocorrect="off" spellcheck="false" aria-controls="adds"><button class="btn sm" type="submit">Chercher</button></form>
+  <ul id="adds" aria-label="Villes trouvées" hidden></ul>
  </div>
 </header>
 <div class="presets homeonly"><div class="wrap" id="presets"><button class="q" id="quizB">Faire le quiz du voyageur</button><span>Exemples :</span></div></div>
@@ -478,7 +485,7 @@ header.hd{box-shadow:inset 0 -14px 24px -18px rgb(0 0 0/.5)}
 </div>
 <div id="probe"></div>
 
-<footer><div class="wrap">Sources : villes et fuseaux GeoNames ; climat NASA POWER (moyennes 2001-2025, maille d'environ 50 km) ; côtes, lacs et fleuves Natural Earth ; séismes USGS (M5,5+ depuis 1975, rayon 100 km) ; tsunamis NOAA NCEI (vagues de 1 m+ depuis 1900, 30 km) ; cyclones IBTrACS (force ouragan depuis 1980, 100 km) ; tornades NOAA SPC (États-Unis uniquement) ; aéroports OurAirports ; indicateurs pays Banque mondiale ; visas Passport Index (jeu de données communautaire). L'indice qualité de vie est calculé ici à partir des indicateurs pays : c'est une estimation, pas un classement officiel. Lever et coucher du soleil calculés.</div></footer>
+<footer><div class="wrap">Sources : villes et fuseaux GeoNames ; climat NASA POWER (moyennes 2001-2025, maille d'environ 50 km) ; côtes, lacs et fleuves Natural Earth ; séismes USGS (M5,5+ depuis 1975, rayon 100 km) ; tsunamis NOAA NCEI (vagues de 1 m+ depuis 1900, 30 km) ; cyclones IBTrACS (force ouragan depuis 1980, 100 km) ; tornades NOAA SPC (États-Unis uniquement) ; aéroports OurAirports ; indicateurs pays Banque mondiale ; visas Passport Index (jeu de données communautaire). L'indice qualité de vie est calculé ici à partir des indicateurs pays : c'est une estimation, pas un classement officiel. Lever et coucher du soleil calculés.<br><span>Météo en direct : prévisions de</span> <a href="https://www.met.no/en" target="_blank" rel="noopener" translate="no">MET Norway</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" translate="no">CC BY 4.0</a>. <span>Recherche de villes à ajouter : données simplifiées de</span> <a href="https://www.geonames.org/" target="_blank" rel="noopener" translate="no">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" translate="no">CC BY 4.0</a>.</div></footer>
 
 <script src="i18n.js"></script>
 <script>
@@ -487,7 +494,7 @@ const LANG=(()=>{try{const p=JSON.parse(localStorage.getItem('villes-prefs'))||{
 const LOC={fr:'fr-FR',en:'en-GB',es:'es-ES'}[LANG];
 const TD=(window.I18N||{})[LANG]||{};
 const T=(s,...a)=>{let r=LANG==='fr'?s:(TD[s]??s);a.forEach((v,i)=>{r=r.split('{'+i+'}').join(v)});return r};
-const nm=c=>c?(LANG!=='fr'&&c.en?c.en:c.n):'';
+const nm=c=>c?(LANG==='es'&&c.es?c.es:LANG!=='fr'&&c.en?c.en:c.n):'';
 document.documentElement.lang=LANG;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -565,7 +572,7 @@ function derive(){
  return all;
 }
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-function findRef(){const q=norm(S.ref);if(!q)return null;const all=cities.concat(extra);return all.find(c=>norm(c.n)===q||norm(c.en)===q)||all.find(c=>norm(nm(c)).startsWith(q))||null}
+function findRef(){const q=norm(S.ref);if(!q)return null;const all=cities.concat(extra);return all.find(c=>norm(c.n)===q||norm(c.en)===q||norm(c.es)===q)||all.find(c=>norm(nm(c)).startsWith(q))||null}
 
 function badges(c){
  const b=[];
@@ -588,7 +595,7 @@ function run(){
  for(const c of all){
   c.sim=ref?sim(ref,c):null;
   if(S.fav&&!CARNET[c.key])continue;
-  if(q&&!(norm(c.n).includes(q)||norm(c.en).includes(q)||norm(rname(c.cc)).includes(q)))continue;
+  if(q&&!(norm(c.n).includes(q)||norm(c.en).includes(q)||norm(c.es).includes(q)||norm(rname(c.cc)).includes(q)))continue;
   if(ref&&c!==ref&&(c.sim==null||c.sim<S.simMin))continue;
   if(S.tmin>-20&&!(c.tmn>=S.tmin))continue;
   if(S.tmax<40&&!(c.tmx<=S.tmax))continue;
@@ -964,7 +971,7 @@ function bindUI(){
  $('#quizB').onclick=quiz;
  $('#go').onclick=()=>setPage('results');$('#back').onclick=()=>setPage('home');
  $('#all').innerHTML=cities.map(c=>`<option value="${esc(nm(c))}">${esc(rname(c.cc))}</option>`).join('');
- const goto=()=>{const q=norm($('#goto').value);if(!q)return;const all=cities.concat(extra);const c=all.find(x=>norm(x.n)===q||norm(x.en)===q)||all.find(x=>norm(nm(x)).startsWith(q));if(c){derive();open(c._i)}else say(T('Je ne trouve pas « ')+$('#goto').value+T(' ». Essaie une autre orthographe !'))};
+ const goto=()=>{const q=norm($('#goto').value);if(!q)return;const all=cities.concat(extra);const c=all.find(x=>norm(x.n)===q||norm(x.en)===q||norm(x.es)===q)||all.find(x=>norm(nm(x)).startsWith(q));if(c){derive();open(c._i)}else say(T('Je ne trouve pas « ')+$('#goto').value+T(' ». Essaie une autre orthographe !'))};
  $('#goto').addEventListener('change',goto);$('#goto').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();goto()}});
  addEventListener('popstate',()=>setPage(location.hash==='#resultats'?'results':'home',false));
  $('#cmpB').onclick=compare;$('#cmpX').onclick=()=>{CMP=[];trayUpd();run()};
@@ -1006,15 +1013,16 @@ function applyData(){
 const WB=[['g','NY.GDP.PCAP.PP.CD'],['u','NY.GDP.PCAP.CD'],['h','VC.IHR.PSRC.P5'],['e','SP.DYN.LE00.IN'],['d','SH.MED.PHYS.ZS'],['pm','EN.ATM.PM25.MC.M3']];
 const msg=t=>$('#msg').textContent=t;
 async function path(n){if(!home)home=await desk.os.homedir();const win=(await desk.os.platform())==='win32';const sep=win?'\\':'/';return home+sep+'.nextop'+sep+n}
+const UA='NexTop/1.0 https://readytorec.com/nextop/';
 async function dlNet(url){
  const C=window.Capacitor,H=C?.Plugins?.CapacitorHttp;
- if(H&&C.isNativePlatform?.()){const r=await H.request({url,method:'GET',responseType:'text',headers:{'User-Agent':'Nextop/1.0'},connectTimeout:30000,readTimeout:120000});if(r.status>=400)throw new Error(T('serveur indisponible (')+r.status+')');return typeof r.data==='string'?r.data:JSON.stringify(r.data)}
+ if(H&&C.isNativePlatform?.()){const r=await H.request({url,method:'GET',responseType:'text',headers:{'User-Agent':UA},connectTimeout:30000,readTimeout:120000});if(r.status>=400)throw new Error(T('serveur indisponible (')+r.status+')');return typeof r.data==='string'?r.data:JSON.stringify(r.data)}
  const r=await fetch(url);if(!r.ok)throw new Error(T('serveur indisponible (')+r.status+')');return r.text();
 }
 async function dl(url,name){
  if(!desk?.fs){try{return await dlNet(url)}catch(e){throw new Error(navigator.onLine===false?T('pas de connexion internet'):e.message)}}
  const p=await path(name);await desk.fs.mkdir(p.replace(/[\\/][^\\/]+$/,''),{recursive:true});
- const r=await desk.childProcess.exec(`curl -sL --max-time 120 -A Nextop/1.0 -o "${p}" "${url}"`,{timeout:150000});
+ const r=await desk.childProcess.exec(`curl -sL --compressed --max-time 120 -A "${UA}" -o "${p}" "${url}"`,{timeout:150000});
  if(r.code!==0)throw new Error(T('téléchargement impossible (')+name+')');
  return desk.fs.readFile(p,'utf8');
 }
@@ -1027,13 +1035,44 @@ function applyUpd(u){
  if(u.recent)recent=u.recent;
  if(u.date)msg(T('Données mises à jour le ')+new Date(u.date).toLocaleDateString(LOC));
 }
-const WXC={0:T('ciel dégagé'),1:T('peu nuageux'),2:T('partiellement nuageux'),3:T('couvert'),45:T('brouillard'),48:T('brouillard'),51:T('bruine'),53:T('bruine'),55:T('bruine'),61:T('pluie'),63:T('pluie'),65:T('forte pluie'),71:T('neige'),73:T('neige'),75:T('forte neige'),80:T('averses'),81:T('averses'),82:T('fortes averses'),95:T('orage'),96:T('orage'),99:T('orage')};
+/* Météo : MET Norway (api.met.no). Ses conditions demandent de s'identifier (UA), de garder les réponses
+   et de ne pas redemander la même position avant 3 h (la prévision change toutes les 6 h, 1 h dans les pays nordiques). */
+const WX_WAIT=3*36e5;
+const wxKey=c=>(+c.lat).toFixed(3)+','+(+c.lon).toFixed(3);
+function wxText(code){
+ const s=String(code||'').replace(/_(day|night|polartwilight)$/,'');
+ if(/thunder/.test(s))return T('orage');
+ const strong=/^heavy/.test(s),light=/^light/.test(s),sh=/showers/.test(s);
+ if(/sleet/.test(s))return T('pluie et neige mêlées');
+ if(/snow/.test(s))return sh?T('averses de neige'):strong?T('forte neige'):light?T('neige faible'):T('neige');
+ if(/rain/.test(s))return sh?(strong?T('fortes averses'):T('averses')):strong?T('forte pluie'):light?T('pluie faible'):T('pluie');
+ return {clearsky:T('ciel dégagé'),fair:T('peu nuageux'),partlycloudy:T('partiellement nuageux'),cloudy:T('couvert'),fog:T('brouillard')}[s]||T('météo actuelle');
+}
+// Garde l'essentiel des 48 prochaines heures : [heure, température, vent en m/s, symbole].
+function wxSlim(j){return j.properties.timeseries.slice(0,48).map(x=>{const d=x.data,i=d.instant.details;return [Date.parse(x.time),i.air_temperature,i.wind_speed,(d.next_1_hours||d.next_6_hours||d.next_12_hours)?.summary?.symbol_code||'']})}
+// Prévision la plus proche de maintenant, ou null si les données gardées sont trop vieilles.
+function wxNow(h,now=Date.now()){let b=null;for(const x of h||[])if(!b||Math.abs(x[0]-now)<Math.abs(b[0]-now))b=x;return b&&Math.abs(b[0]-now)<=54e5?b:null}
+async function getWx(c){
+ const k=wxKey(c),all=store('nextop:meteo')||{},old=all[k];
+ const kept=old&&wxNow(old.h);
+ if(kept&&Date.now()-old.at<WX_WAIT)return kept;
+ try{
+  const [lat,lon]=k.split(',');
+  const h=wxSlim(JSON.parse(await dl(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${lat}&lon=${lon}`,'meteo.json')));
+  all[k]={at:Date.now(),h};
+  const ks=Object.keys(all).sort((x,y)=>all[y].at-all[x].at);for(const x of ks.slice(20))delete all[x];
+  store('nextop:meteo',all);
+  const n=wxNow(h);if(!n)throw new Error(T('météo indisponible'));return n;
+ }catch(e){if(kept)return kept;throw e}
+}
 async function liveWx(c){
- const w=$('#wx');if(!w)return;w.innerHTML='<b>…</b><span>'+T('météo en cours de chargement')+'</span>';
- try{const j=JSON.parse(await dl(`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,weather_code,wind_speed_10m`,'meteo.json')).current;
-  w.innerHTML=`<b>${Math.round(j.temperature_2m)} °C</b><span>${esc(T('{0}, vent {1} km/h',WXC[j.weather_code]||T('météo actuelle'),Math.round(j.wind_speed_10m)))}</span>`;
-  say(j.temperature_2m>=28?T('Il fait ')+Math.round(j.temperature_2m)+T(' °C là-bas en ce moment. Sieste à l’ombre !'):j.temperature_2m<=3?T('Seulement ')+Math.round(j.temperature_2m)+T(' °C là-bas en ce moment. Manteau obligatoire.'):T('En ce moment, ')+Math.round(j.temperature_2m)+T(' °C là-bas. Parfait pour une balade !'));
+ const w=$('#wx'),b=$('#wxB');if(!w)return;w.innerHTML='<b>…</b><span>'+T('météo en cours de chargement')+'</span>';
+ if(b)b.disabled=true;
+ try{const [,t,wind,code]=await getWx(c);
+  w.innerHTML=`<b>${Math.round(t)} °C</b><span>${esc(T('{0}, vent {1} km/h',wxText(code),Math.round(wind*3.6)))}<br>${T('Source :')} <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a></span>`;
+  say(t>=28?T('Il fait ')+Math.round(t)+T(' °C là-bas en ce moment. Sieste à l’ombre !'):t<=3?T('Seulement ')+Math.round(t)+T(' °C là-bas en ce moment. Manteau obligatoire.'):T('En ce moment, ')+Math.round(t)+T(' °C là-bas. Parfait pour une balade !'));
  }catch(e){w.innerHTML='<b>–</b><span>'+T('météo indisponible')+'</span>'}
+ if(b)b.disabled=false;
 }
 async function update(){
  const b=$('#upd');b.disabled=true;
@@ -1058,28 +1097,84 @@ async function update(){
  }catch(e){msg(T('Mise à jour interrompue : ')+e.message)}
  b.disabled=false;
 }
-async function addCity(name){
+/* Villes à ajouter : liste GeoNames embarquée (villes-monde.txt, voir scripts/build-villes.py), lue à la première recherche. */
+let WORLD=null;
+const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[øłđıßæœ]/g,c=>({'ø':'o','ł':'l','đ':'d','ı':'i','ß':'ss','æ':'ae','œ':'oe'})[c]).replace(/[-'’‘ʻ–.,|]/g,c=>c==='|'?'\t':' ');
+function loadWorld(){
+ return WORLD??=(async()=>{
+  const r=await fetch('villes-monde.txt');if(!r.ok)throw new Error(T('liste des villes illisible'));
+  const L=(await r.text()).trimEnd().split('\n');
+  const tz=L[1].split('\t'),reg=L[2].split('\t'),rows=L.slice(3);
+  // Version sans accents des seuls noms (5 premiers champs), pour chercher vite.
+  const keys=fold(rows.map(l=>{let i=-1;for(let n=0;n<5;n++)i=l.indexOf('\t',i+1);return '\t'+l.slice(0,i)+'\t'}).join('\n')).split('\n');
+  return {tz,reg,rows,keys};
+ })().catch(e=>{WORLD=null;throw e});
+}
+function worldCity(W,i){
+ const [name,fr,en,es,,cc,reg,lat,lon,pop,tz]=W.rows[i].split('\t');
+ const n=fr||name,e=en||name,s=es||name;
+ return {n,cc,lat:+lat,lon:+lon,pop:+pop,tz:W.tz[tz],en:e===n?'':e,es:s===e?'':s,reg:W.reg[reg],name};
+}
+// Nom exact d'abord, puis début de nom, puis début de mot ; à rang égal, les plus peuplées.
+function searchWorld(W,name,max=8){
+ const q=fold(name).trim().replace(/\s+/g,' ');if(q.length<2)return [];
+ const hit=[];
+ for(let i=0;i<W.keys.length;i++){
+  const k=W.keys[i];if(!k.includes(q))continue;
+  const rk=k.includes('\t'+q+'\t')?3:k.includes('\t'+q)?1.5:k.includes(' '+q)?0:-1;
+  if(rk<0)continue;
+  let e=W.rows[i].length;e=W.rows[i].lastIndexOf('\t',e);const p=+W.rows[i].slice(W.rows[i].lastIndexOf('\t',e-1)+1,e);
+  hit.push([rk+Math.log10(p+1),i]);
+ }
+ return hit.sort((a,b)=>b[0]-a[0]||a[1]-b[1]).slice(0,max).map(x=>{
+  const r=worldCity(W,x[1]);
+  // Trouvée par un autre nom que celui affiché : on montre aussi ce nom.
+  if(!fold(nm(r)).includes(q))r.alias=W.rows[x[1]].split('\t').slice(0,5).join('|').split('|').filter(n=>(' '+fold(n)).includes(' '+q)).sort((a,b)=>a.length-b.length)[0];
+  return r;
+ });
+}
+// La ville est-elle déjà dans l'app ? Même pays, même endroit et un nom en commun.
+function known(r){const ns=[r.n,r.en,r.es,r.name].filter(Boolean).map(norm);return cities.concat(extra).find(c=>c.cc===r.cc&&Math.abs(c.lat-r.lat)<.1&&Math.abs(c.lon-r.lon)<.1&&[c.n,c.en,c.es].some(x=>x&&ns.includes(norm(x))))}
+let addRun=0,addT=null;
+function hideAdds(){addRun++;clearTimeout(addT);const u=$('#adds');u.hidden=true;u.textContent=''}
+async function suggest(){
+ clearTimeout(addT);const id=++addRun,name=$('#addq').value.trim(),u=$('#adds');
+ if(name.length<2){hideAdds();return}
  try{
-  msg(T('Recherche de « ')+name+T(' »…'));
-  const g=JSON.parse(await dl('https://geocoding-api.open-meteo.com/v1/search?count=1&language='+LANG+'&name='+encodeURIComponent(name),'geo.json'));
-  const r=g.results&&g.results[0];if(!r)throw new Error(T('ville introuvable'));
-  msg(T('Climat de ')+r.name+'…');
+  if(!WORLD)msg(T('Recherche de « ')+name+T(' »…'));
+  const W=await loadWorld();if(id!==addRun)return;
+  const res=searchWorld(W,name);u.textContent='';
+  for(const r of res){
+   const have=known(r),li=document.createElement('li'),b=document.createElement('button');b.type='button';
+   b.innerHTML=`${esc(nm(r)+(r.alias?' ('+r.alias+')':''))}<small>${esc([r.reg,rname(r.cc)].filter(Boolean).join(', '))}${r.pop?' · '+nf.format(r.pop)+T(' habitants'):''}${have?' · '+T('déjà dans NexTop'):''}</small>`;
+   b.onclick=()=>{if(have){hideAdds();derive();open(have._i)}else addCity(r)};
+   li.append(b);u.append(li);
+  }
+  u.hidden=!res.length;
+  msg(res.length?T('Choisis ta ville dans la liste.'):T('Ville introuvable. Essaie une autre orthographe.'));
+ }catch(e){if(id===addRun)msg(T('Recherche impossible : ')+e.message)}
+}
+async function addCity(r){
+ const bs=document.querySelectorAll('#adds button');bs.forEach(b=>b.disabled=true);
+ try{
+  msg(T('Climat de ')+nm(r)+'…');
   const Pp='T2M,PRECTOTCORR,RH2M,ALLSKY_SFC_SW_DWN';const days=[31,28.25,31,30,31,30,31,31,30,31,30,31];const M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-  const cj=JSON.parse(await dl(`https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=${Pp}&community=RE&latitude=${r.latitude}&longitude=${r.longitude}&format=JSON`,'climat.json')).properties.parameter;
-  msg(T('Séismes autour de ')+r.name+'…');
-  const eq=+(await dl(`https://earthquake.usgs.gov/fdsnws/event/1/count?latitude=${r.latitude}&longitude=${r.longitude}&maxradiuskm=100&minmagnitude=5.5&starttime=1975-01-01`,'eq.txt')).trim();
-  const c={n:r.name,cc:r.country_code,lat:r.latitude,lon:r.longitude,pop:r.population||0,tz:r.timezone,cap:0,coast:null,lake:null,river:null,eq:isNaN(eq)?null:eq,eqmax:0,ts:null,cy:null,tor:null,ap:null,apc:'',
-   t:M.map(m=>+cj.T2M[m].toFixed(1)),p:M.map((m,i)=>Math.round(cj.PRECTOTCORR[m]*days[i])),h:M.map(m=>Math.round(cj.RH2M[m])),s:M.map(m=>+cj.ALLSKY_SFC_SW_DWN[m].toFixed(1)),en:'',added:1};
+  const cj=JSON.parse(await dl(`https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=${Pp}&community=RE&latitude=${r.lat}&longitude=${r.lon}&format=JSON`,'climat.json')).properties.parameter;
+  msg(T('Séismes autour de ')+nm(r)+'…');
+  const eq=+(await dl(`https://earthquake.usgs.gov/fdsnws/event/1/count?latitude=${r.lat}&longitude=${r.lon}&maxradiuskm=100&minmagnitude=5.5&starttime=1975-01-01`,'eq.txt')).trim();
+  const c={n:r.n,cc:r.cc,lat:r.lat,lon:r.lon,pop:r.pop,tz:r.tz,cap:0,coast:null,lake:null,river:null,eq:isNaN(eq)?null:eq,eqmax:0,ts:null,cy:null,tor:null,ap:null,apc:'',
+   t:M.map(m=>+cj.T2M[m].toFixed(1)),p:M.map((m,i)=>Math.round(cj.PRECTOTCORR[m]*days[i])),h:M.map(m=>Math.round(cj.RH2M[m])),s:M.map(m=>+cj.ALLSKY_SFC_SW_DWN[m].toFixed(1)),en:r.en,es:r.es,added:1};
   const saved=(await readJ('villes.json'))||[];saved.push(c);await writeJ('villes.json',saved);
-  c._i=cities.length+extra.length;extra.push(c);S.q=c.n;sync();run();msg(nm(c)+T(' ajoutée (côte et cyclones non calculés pour les villes ajoutées)'));say(T('Nouvelle ville dans la meute : ')+nm(c)+T(' !'));
- }catch(e){msg(T('Ajout impossible : ')+e.message)}
+  c._i=cities.length+extra.length;extra.push(c);S.q=nm(c);$('#addq').value='';hideAdds();sync();run();msg(nm(c)+T(' ajoutée (côte et cyclones non calculés pour les villes ajoutées)'));say(T('Nouvelle ville dans la meute : ')+nm(c)+T(' !'));
+ }catch(e){bs.forEach(b=>b.disabled=false);msg(T('Ajout impossible : ')+e.message)}
 }
 function wireTools(){
  NET=true;
  $('#upd').hidden=false;$('#addb').hidden=false;
  $('#upd').onclick=update;
- $('#addb').onclick=()=>{$('#addbox').classList.toggle('on');$('#addq').focus()};
- $('#addbox').addEventListener('submit',e=>{e.preventDefault();const v=$('#addq').value.trim();if(v)addCity(v)});
+ $('#addb').onclick=()=>{if($('#addbox').classList.toggle('on')){$('#addq').focus({preventScroll:true});$('#addbox').scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});loadWorld().catch(()=>{})}else hideAdds()};
+ $('#addbox').addEventListener('submit',e=>{e.preventDefault();suggest()});
+ $('#addq').addEventListener('input',()=>{clearTimeout(addT);addT=setTimeout(suggest,150)});
 }
 async function loadSaved(){
  applyUpd(await readJ('maj.json'));
