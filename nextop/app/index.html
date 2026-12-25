@@ -768,7 +768,7 @@ function open(i){
   [c.dtz!=null?(c.dtz>0?'+':'')+dec(c.dtz)+' h':'–',T('décalage horaire')]
  ].map(([b,s])=>`<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
  const st=sunTimes(c.lat,c.lon);const m=new Date().getMonth();
- const now=`<div class="now"><div><b>${esc(hm(new Date(),c.tz))}</b><span>${T('heure là-bas maintenant')}</span></div><div><b>${Array.isArray(st)?esc(hm(st[0],c.tz))+' · '+esc(hm(st[1],c.tz)):st==='jour'?T('Soleil de minuit'):T('Nuit polaire')}</b><span>${T("lever et coucher du soleil aujourd'hui")}</span></div><div><b>${c.t?Math.round(c.t[m])+' °C':'–'}</b><span>${T('normale de {0}',MOIS[m])}</span></div><div id="wx"><b>–</b><span>${NET?T('météo en direct : bouton ci-dessous'):T('météo en direct dans l’app installée')}</span></div></div>`;
+ const now=`<div class="now"><div><b>${esc(hm(new Date(),c.tz))}</b><span>${T('heure là-bas maintenant')}</span></div><div><b>${Array.isArray(st)?esc(hm(st[0],c.tz))+' · '+esc(hm(st[1],c.tz)):st==='jour'?T('Soleil de minuit'):T('Nuit polaire')}</b><span>${T("lever et coucher du soleil aujourd'hui")}</span></div><div><b>${c.t?Math.round(c.t[m])+' °C':'–'}</b><span>${T('normale de {0}',MOIS[m])}</span></div><div id="wx"><b>–</b><span>${wxOn()?T('météo en direct : bouton ci-dessus'):T('météo en direct : dans l’app sur téléphone')}</span></div></div>`;
  const langs=(k.l||[]).map(lname).filter(Boolean);
  const water=c.coast==null?T('non calculé'):[c.sea?T('Bord de mer (')+Math.round(c.coast)+T(' km de la côte)'):T('Côte à ')+nf.format(Math.round(c.coast))+' km',c.lake!=null&&c.lake<=10?T('lac à ')+Math.round(c.lake)+' km':'',c.river!=null&&c.river<=3?T('sur un grand fleuve'):''].filter(Boolean).join(', ');
  const rec=recent&&recent[c._i]!=null?T(' · {0} séisme(s) M4,5+ ces 30 derniers jours',recent[c._i]):'';
@@ -792,7 +792,7 @@ function open(i){
   [T("S'installer"),c.set||T('Visa long séjour ou titre de séjour requis')],
  ].map(([a,b])=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join('');
  const fav=CARNET[c.key];
- $('#dbody').innerHTML=`<div class="sacts"><button class="btn sm" data-fav="${c._i}">${fav?T('Retirer du carnet'):T('Ajouter au carnet de rêves')}</button>${fav?`<button class="btn sm ghost" data-vis="${c._i}">${fav.v?T('Pas encore visitée'):T('Déjà visitée')}</button>`:''}<button class="btn sm ghost" data-cmp="${c._i}">${CMP.includes(c._i)?T('Retirer de la comparaison'):T('Comparer')}</button><button class="btn sm ghost" data-ref="${c._i}">${T('Chercher un climat semblable')}</button>${NET?`<button class="btn sm ghost" id="wxB">${T('Météo en direct')}</button>`:''}</div>${now}<div class="kpis">${kp}</div><h3>${T('Climat mois par mois')}</h3><svg id="chart" role="img" aria-label="${T('Températures et pluies mensuelles')}"></svg><div class="legend"><span><i style="background:var(--acc2)"></i>${T('Température {0}',esc(nm(c)))}</span>${ref&&ref!==c?`<span><i style="background:var(--mut)"></i>${T('Température {0}',esc(nm(ref)))}${S.align&&(ref.lat<0)!==(c.lat<0)?T(' (saisons alignées)'):''}</span>`:''}<span><i style="background:#2b7aa3;height:10px"></i>${T('Pluie (mm)')}</span></div><table>${rows}</table><p class="src">${T('Les indicateurs marqués « pays » sont des moyennes nationales de la Banque mondiale, pas des chiffres propres à la ville.')}</p>`;
+ $('#dbody').innerHTML=`<div class="sacts"><button class="btn sm" data-fav="${c._i}">${fav?T('Retirer du carnet'):T('Ajouter au carnet de rêves')}</button>${fav?`<button class="btn sm ghost" data-vis="${c._i}">${fav.v?T('Pas encore visitée'):T('Déjà visitée')}</button>`:''}<button class="btn sm ghost" data-cmp="${c._i}">${CMP.includes(c._i)?T('Retirer de la comparaison'):T('Comparer')}</button><button class="btn sm ghost" data-ref="${c._i}">${T('Chercher un climat semblable')}</button>${wxOn()?`<button class="btn sm ghost" id="wxB">${T('Météo en direct')}</button>`:''}</div>${now}<div class="kpis">${kp}</div><h3>${T('Climat mois par mois')}</h3><svg id="chart" role="img" aria-label="${T('Températures et pluies mensuelles')}"></svg><div class="legend"><span><i style="background:var(--acc2)"></i>${T('Température {0}',esc(nm(c)))}</span>${ref&&ref!==c?`<span><i style="background:var(--mut)"></i>${T('Température {0}',esc(nm(ref)))}${S.align&&(ref.lat<0)!==(c.lat<0)?T(' (saisons alignées)'):''}</span>`:''}<span><i style="background:#2b7aa3;height:10px"></i>${T('Pluie (mm)')}</span></div><table>${rows}</table><p class="src">${T('Les indicateurs marqués « pays » sont des moyennes nationales de la Banque mondiale, pas des chiffres propres à la ville.')}</p>`;
  const wb=$('#wxB');if(wb)wb.onclick=()=>liveWx(c);
  show('#dlg');drawChart(c,ref&&ref!==c?ref:null);spinTo(c);pulseAt(c);talkCity(c);
 }
@@ -1037,6 +1037,8 @@ function applyUpd(u){
 }
 /* Météo : MET Norway (api.met.no). Ses conditions demandent de s'identifier (UA), de garder les réponses
    et de ne pas redemander la même position avant 3 h (la prévision change toutes les 6 h, 1 h dans les pays nordiques). */
+// La version web de readytorec.com peut aussi appeler MET Norway : le navigateur y identifie le site. Un artefact Claude, non.
+const wxOn=()=>NET||/^((www\.)?readytorec\.com|localhost)$/.test(location.hostname);
 const WX_WAIT=3*36e5;
 const wxKey=c=>(+c.lat).toFixed(3)+','+(+c.lon).toFixed(3);
 function wxText(code){
